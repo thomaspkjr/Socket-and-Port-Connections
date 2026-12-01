@@ -15,11 +15,10 @@ def timefunc(func):
 
 # Define a Scanner class to scan for open ports on a given IP address
 class Scanner:
-    # Initialize the Scanner class with an IP address and an empty list of open ports
+    # Initialize the Scanner class with an IP address and an empty list of open ports and closed ports
     def __init__(self, ip):
         self.open_ports = []
         self.ip = ip
-
     # Define a string representation of the Scanner object to display the IP address being scanned
     def __repr__(self):
         return 'Scanner: {}'.format(self.ip)
@@ -43,6 +42,9 @@ class Scanner:
         result = s.connect_ex((self.ip, port))
         if result == 0:
             print(f"Port {port}: OPEN")
+            self.add_port(port)
+        else:
+            print(f"Port {port}: CLOSED")
         s.close()
         return result == 0
 
